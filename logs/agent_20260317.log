@@ -1,0 +1,8 @@
+2026-03-17 16:07:04,935 - agent - INFO - logger_handler.py:71 - 信息日志
+2026-03-17 16:07:04,936 - agent - ERROR - logger_handler.py:72 - 错误日志
+2026-03-17 16:07:04,936 - agent - WARNING - logger_handler.py:73 - 警告日志
+2026-03-17 16:07:04,936 - agent - DEBUG - logger_handler.py:74 - 调试日志
+2026-03-17 17:14:15,453 - agent - ERROR - prompt_loader.py:10 - [加载system提示词错误]，在ymal配置中没有main_prompt_path配置项
+2026-03-17 17:14:29,412 - agent - ERROR - prompt_loader.py:10 - [加载system提示词错误]，在ymal配置中没有main_prompt_path配置项
+2026-03-17 17:21:02,043 - agent - ERROR - prompt_loader.py:44 - [加载report提示词错误]，[Errno 2] No such file or directory: 'E:\\pythonCharm\\PythonProject2026\\AI大模型RAG与智能体开发_agent项目\\prompts/report_prompt.txt.txt'
+2026-03-17 17:21:35,361 - agent - ERROR - prompt_loader.py:44 - [加载report提示词错误]，[Errno 2] No such file or directory: 'E:\\pythonCharm\\PythonProject2026\\AI大模型RAG与智能体开发_agent项目\\prompts/report_prompt.txt.txt'

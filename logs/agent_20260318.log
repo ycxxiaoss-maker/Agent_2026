@@ -1,0 +1,302 @@
+2026-03-18 16:14:18,018 - agent - ERROR - file_handler.py:42 - [获取允许的文件类型错误]:data不是有效文件夹
+2026-03-18 16:14:18,018 - agent - ERROR - file_handler.py:13 - [md5计算]，文件pdf不存在
+2026-03-18 16:14:50,501 - agent - ERROR - file_handler.py:42 - [获取允许的文件类型错误]:data不是有效文件夹
+2026-03-18 16:14:50,502 - agent - ERROR - file_handler.py:13 - [md5计算]，文件pdf不存在
+2026-03-18 16:15:45,765 - agent - ERROR - file_handler.py:42 - [获取允许的文件类型错误]:data不是有效文件夹
+2026-03-18 16:15:45,765 - agent - ERROR - file_handler.py:13 - [md5计算]，文件pdf不存在
+2026-03-18 16:16:13,318 - agent - ERROR - file_handler.py:42 - [获取允许的文件类型错误]:data不是有效文件夹
+2026-03-18 16:16:13,318 - agent - ERROR - file_handler.py:13 - [md5计算]，文件pdf不存在
+2026-03-18 16:16:13,319 - agent - ERROR - vector_store.py:44 - [检查文件md5错误]:None不存在
+2026-03-18 16:16:13,319 - agent - ERROR - vector_store.py:100 - [加载文件错误]:pdf加载失败，错误信息：File path pdf is not a valid file or url
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 63, in get_file_documents
+    return pdf_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 53, in pdf_loader
+    return PyPDFLoader(file_path, password).load()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 281, in __init__
+    super().__init__(file_path, headers=headers)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 140, in __init__
+    raise ValueError("File path %s is not a valid file or url" % self.file_path)
+ValueError: File path pdf is not a valid file or url
+2026-03-18 16:16:13,321 - agent - ERROR - file_handler.py:13 - [md5计算]，文件txt不存在
+2026-03-18 16:16:13,321 - agent - ERROR - vector_store.py:100 - [加载文件错误]:txt加载失败，错误信息：Error loading txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 42, in lazy_load
+    with open(self.file_path, encoding=self.encoding) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'txt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 58, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading txt
+2026-03-18 16:20:57,890 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问.pdf加载失败，错误信息：`pypdf` package not found, please install it with `pip install pypdf`
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 359, in lazy_parse
+    import pypdf
+ModuleNotFoundError: No module named 'pypdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 63, in get_file_documents
+    return pdf_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 53, in pdf_loader
+    return PyPDFLoader(file_path, password).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 305, in lazy_load
+    yield from self.parser.lazy_parse(blob)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\parsers\pdf.py", line 361, in lazy_parse
+    raise ImportError(
+        "`pypdf` package not found, please install it with `pip install pypdf`"
+    )
+ImportError: `pypdf` package not found, please install it with `pip install pypdf`
+2026-03-18 16:20:57,895 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt
+2026-03-18 16:20:57,897 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt
+2026-03-18 16:20:57,900 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 2: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt
+2026-03-18 16:20:57,901 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt
+2026-03-18 16:20:57,903 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 2: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt
+2026-03-18 16:24:23,451 - agent - INFO - vector_store.py:96 - [加载文件成功]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问.pdf内容加载成功
+2026-03-18 16:24:23,461 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt
+2026-03-18 16:24:23,463 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt
+2026-03-18 16:24:23,464 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 2: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt
+2026-03-18 16:24:23,466 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 4: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt
+2026-03-18 16:24:23,469 - agent - ERROR - vector_store.py:100 - [加载文件错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt加载失败，错误信息：Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 43, in lazy_load
+    text = f.read()
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 2: illegal multibyte sequence
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 79, in load_document
+    documents: list[Document] = get_file_documents(path)
+                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\rag\vector_store.py", line 61, in get_file_documents
+    return text_loader(read_path)
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\utils\file_handler.py", line 57, in text_loader
+    return TextLoader(file_path).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 56, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt
+2026-03-18 16:25:45,027 - agent - INFO - vector_store.py:75 - [检查文件md5错误]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问.pdf内容已处理过，跳过
+2026-03-18 16:25:52,774 - agent - INFO - vector_store.py:96 - [加载文件成功]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫地机器人100问2.txt内容加载成功
+2026-03-18 16:25:57,227 - agent - INFO - vector_store.py:96 - [加载文件成功]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\扫拖一体机器人100问.txt内容加载成功
+2026-03-18 16:26:07,031 - agent - INFO - vector_store.py:96 - [加载文件成功]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\故障排除.txt内容加载成功
+2026-03-18 16:26:12,639 - agent - INFO - vector_store.py:96 - [加载文件成功]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\维护保养.txt内容加载成功
+2026-03-18 16:26:21,756 - agent - INFO - vector_store.py:96 - [加载文件成功]:E:\pythonCharm\PythonProject2026\AI大模型RAG与智能体开发_agent项目\data\选购指南.txt内容加载成功
